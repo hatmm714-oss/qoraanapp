@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+        <html>
+          <head>
+            <title data-id="th-modified">Web Page</title>
+            
+          <meta property="og:title" content="Web Page" data-id="th-modified" ><meta name="description" content="code" data-id="th-modified" ><meta property="og:description" content="code" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:image:width" content="1501" data-id="th-modified" ><meta property="og:image:height" content="1501" data-id="th-modified" ><meta property="og:image:type" content="image/png" data-id="th-modified" ><meta property="og:url" content="https://hatmqoraann.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="hatmqoraann.tiiny.site" src="https://analytics.tiiny.net/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+          <body>
+            <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تلاوة القرآن الكريم - حاتم محمد</title>
+  <style>
+    :root{--bg:#0b1320;--card:#142033;--acc:#10b981;--txt:#f1f5f9;--mut:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+    body{background:var(--bg);color:var(--txt);padding:16px;min-height:100vh}
+    .wrap{max-width:520px;margin:0 auto}
+    .hdr{background:var(--card);border:1px solid #1e293b;border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
+    .badge{display:inline-block;background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35);padding:5px 14px;border-radius:999px;font-weight:700;font-size:14px;margin-top:8px}
+    .player{background:var(--card);border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:14px}
+    .now{font-size:14px;color:#a7f3d0;margin-bottom:8px;font-weight:600}
+    audio{width:100%;height:40px}
+    .list{display:grid;gap:8px}
+    .item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid #1e293b;color:var(--txt);padding:12px 14px;border-radius:12px;text-align:right;cursor:pointer;width:100%}
+    .item.active{border-color:var(--acc);background:#102a27}
+    .rec{font-size:12px;color:var(--mut)}
+    .num{background:#1e293b;color:#e2e8f0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
+    .item.active .num{background:var(--acc);color:#06281e}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <h1>تلاوة القرآن الكريم</h1>
+      <div class="badge">إعداد: حاتم محمد</div>
+    </header>
+
+    <section class="player">
+      <div class="now" id="nowPlaying">اختر تلاوة للبدء</div>
+      <audio id="audio" controls preload="none"></audio>
+    </section>
+
+    <main class="list" id="list"></main>
+  </div>
+
+  <script>
+    const recitations = [
+      { n: 1, title: "سورة الفاتحة", reciter: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/001.mp3" },
+      { n: 2, title: "سورة البقرة (مقطع مختصر)", reciter: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/002.mp3" },
+      { n: 3, title: "سورة الكهف", reciter: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/018.mp3" },
+      { n: 4, title: "سورة يس", reciter: "عبد الباسط عبد الصمد", url: "https://server7.mp3quran.net/basit/036.mp3" },
+      { n: 5, title: "سورة الرحمن", reciter: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/055.mp3" },
+      { n: 6, title: "سورة الواقعة", reciter: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/056.mp3" },
+      { n: 7, title: "سورة الملك", reciter: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/067.mp3" },
+      { n: 8, title: "سورة المزمل", reciter: "إسلام صبحي", url: "https://server14.mp3quran.net/islam/073.mp3" },
+      { n: 9, title: "سورة الضحى", reciter: "منصور السالمي", url: "https://server14.mp3quran.net/mansoor/093.mp3" },
+      { n: 10, title: "سورة الإخلاص", reciter: "الحصري", url: "https://server13.mp3quran.net/husr/112.mp3" }
+    ];
+
+    const listEl = document.getElementById("list");
+    const audioEl = document.getElementById("audio");
+    const nowEl = document.getElementById("nowPlaying");
+
+    recitations.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "item";
+      btn.innerHTML = `<div><div>${item.title}</div><div class="rec">${item.reciter}</div></div><div class="num">${item.n}</div>`;
+      btn.onclick = () => {
+        document.querySelectorAll(".item").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+        audioEl.src = item.url;
+        nowEl.textContent = `يعمل الآن: ${item.title} — ${item.reciter}`;
+        audioEl.play().catch(() => {});
+      };
+      listEl.appendChild(btn);
+      if (idx === 0) audioEl.src = item.url;
+    });
+  </script>
+</body>
+</html>
+
+          </body>
+        </html>
